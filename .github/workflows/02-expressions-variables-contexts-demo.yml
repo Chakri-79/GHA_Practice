@@ -44,7 +44,7 @@ jobs:
               run: |
                 echo "feature branch deleted successfully"
             - name: Demonstrate Main branch condition
-              if: ${{github.ref=='refs/head/main'}}
+              if: ${{github.ref=='refs/heads/main'}}
               run: echo "Main Branch deployment logic triggered"
 
 
