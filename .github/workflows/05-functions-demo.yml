@@ -5,7 +5,7 @@ on:
             - main
             - feature/**
         paths:
-            - app/**
+            - DAY-5-FUNCTIONS/ProjectFiles/app/**
             - .github/workflows/**
     pull_request:
         branches:
