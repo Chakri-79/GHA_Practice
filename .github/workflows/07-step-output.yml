@@ -1,0 +1,22 @@
+name: 07-step-output demo
+on:
+  workflow_dispatch:
+jobs:
+    deployment_job:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Deploy Application
+              id: Deploy
+              run: |
+                echo "Deploy Application"
+                sleep 3
+                echo "deployment_url=https://flask_demo.com">>GITHUB_OUTPUT
+            - name: Display Deployment Details
+              run: |
+                echo " Application Deployed Successfully"
+                echo "Deployment URL"
+                echo "${{steps.Deploy.outputs.deployment_url}}"
+            - name: send deployment notification
+              run: |
+                echo "sending notification"
+                echo "Application URL:${{steps.Deploy.outputs.deployment_url}}"
