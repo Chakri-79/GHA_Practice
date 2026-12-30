@@ -33,7 +33,7 @@ jobs:
                 - name: Build Docker Image
                   uses: docker/build-push-action@v7
                   with:
-                    context: ./DAY-5-INPUTS/ProjectFiles/app/
+                    context: DAY-6-INPUTS/ProjectFiles/app/
                     push: false
                     tags: ${{env.DOCKERHUB_USERNAME}}/${{env.APPLICATION_NAME}}:${{env.IMAGE_TAG}}
                 - name: QA Validation
