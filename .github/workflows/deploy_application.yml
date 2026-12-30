@@ -1,0 +1,19 @@
+name: centralized workflow demo
+on:
+    workflow_call:
+        outputs:
+            deployment_url:
+                description: Deployment URL
+                value: ${{jobs.deploy_job.outputs.deployment_url}}
+jobs:
+    deploy_job:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Deploy Application
+              id: deploy
+              run: |
+                echo "Deploying Application"
+                echo "deployment_url=http://flask-demo.com" >> $GITHUB_OUTPUT
+        outputs:
+            deployment_url: ${{steps.deploy.outputs.deployment_url}}
+              
