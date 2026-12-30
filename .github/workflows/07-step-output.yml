@@ -10,7 +10,7 @@ jobs:
               run: |
                 echo "Deploy Application"
                 sleep 3
-                echo "deployment_url=https://flask_demo.com" >> GITHUB_OUTPUT
+                echo "deployment_url=https://flask_demo.com" >> "$GITHUB_OUTPUT"
             - name: Display Deployment Details
               run: |
                 echo " Application Deployed Successfully"
