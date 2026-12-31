@@ -1,0 +1,48 @@
+name: 10-artifacts-Demo
+on:
+    workflow_dispatch:
+jobs:
+    flask_ci_job:
+        runs-on: ubuntu-latest
+        steps:
+            - name: checkout repository
+              uses: actions/checkout@v6
+            - name: Build Docker image
+              uses: docker/build-push-action@v7
+              with:
+                context: DAY-6-INPUTS
+                push: false
+                tags: chakradhar098/flask_app:v1
+            - name: Run container
+              run: |
+                docker run -itd --name flask_container -p 5000:5000 chakradhar098/flask_app:v1
+            - name: Generate smoke test report
+              run: |
+                sleep 5
+                curl http://localhost:5000 > smoke_test_report.txt
+                curl lhttp://localhost:5000/health >> smoke_test_report.txt
+            - name: export container logs
+              run: |
+                docker logs flask_container > container_logs.txt
+            - name: upload Artifacts
+              uses: actions/upload-artifact@v7
+              with:
+                name: flask_ci_artifacts
+                path: |
+                  smoke_test_report.txt
+                  container_logs.txt
+    review_job:
+        runs-on: ubuntu-latest
+        needs: flask_ci_job
+        steps:
+            - name: Download Artifacts
+              uses: actions/download-artifact@v6
+              with:
+                name: flask_ci_artifacts
+            - name: review downloaded artifacts
+              run: |
+                echo "===SMOKE TEST ARTIFACTS==="
+                cat smoke_test_report.txt
+                echo "===CONTAINER LOGS==="
+                cat container_logs.txt
+                
