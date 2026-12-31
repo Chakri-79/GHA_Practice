@@ -10,7 +10,7 @@ jobs:
             - name: Build Docker image
               uses: docker/build-push-action@v7
               with:
-                context: DAY-6-INPUTS
+                context: DAY-6-INPUTS/ProjectFiles/app/
                 push: false
                 tags: chakradhar098/flask_app:v1
             - name: Run container
@@ -45,4 +45,4 @@ jobs:
                 cat smoke_test_report.txt
                 echo "===CONTAINER LOGS==="
                 cat container_logs.txt
-                
+
