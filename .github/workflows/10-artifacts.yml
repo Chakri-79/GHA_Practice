@@ -20,7 +20,7 @@ jobs:
               run: |
                 sleep 5
                 curl http://localhost:5000 > smoke_test_report.txt
-                curl lhttp://localhost:5000/health >> smoke_test_report.txt
+                curl http://localhost:5000/health >> smoke_test_report.txt
             - name: export container logs
               run: |
                 docker logs flask_container > container_logs.txt
