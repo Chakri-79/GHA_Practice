@@ -42,7 +42,7 @@ jobs:
                 key: pip-cache-${{runner.os}}-${{hashfiles('requirements.txt')}}
             - name: Display cache status
               run: |
-                echo "cache Hit:${{steps.pip_cache.outputs.cache_hit}}"
+                echo "cache Hit: ${{steps.pip_cache.outputs.cache_hit}}"
             - name: Install Dependencies
               run: |
                pip install -r requirements.txt
