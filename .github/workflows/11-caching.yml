@@ -1,0 +1,54 @@
+name: 11-caching Demo
+on:
+    workflow_dispatch:
+jobs:
+    build_job:
+        runs-on: ubuntu-latest
+        steps:
+            - name: checkout repository
+              uses: actions/checkout@v5
+            - name: setup python
+              uses: actions/setup-python@v6
+              with:
+                python-version: "3.13"
+            - name: Restore pip cache
+              id: pip_cache
+              uses: actions/cache@v5
+              with:
+                path: ~/.cache/pip
+                key: pip-cache-${{runner.os}}-${{hashfiles('requirements.txt')}}
+            - name: Display cache status
+              run: |
+                echo "cache Hit: ${{steps.pip_cache.outputs.cache-hit}}
+            - name: Install dependencies
+              run: |
+                pip install -r requirements.txt
+    test-job:
+        runs-on: ubuntu-latest
+        needs:
+            - build_job
+        steps:
+            - name: checkout repository
+              uses: actions/checkout@v6
+            - name: setup python
+              uses: actions/setup-python@v6
+              with:
+                python-version: "3.13"
+            - name: Restore pip cache
+              id: pip_cache
+              uses: actions/cache@v5
+              with:
+                path: ~/.cache/pip
+                key: pip-cache-${{runner.os}}-${{hashfiles('requirements.txt')}}
+            - name: Display cache status
+              run: |
+                echo "cache Hit:${{steps.pip_cache.outputs.cache_hit}}"
+            - name: Install Dependencies
+              run: |
+               pip install -r requirements.txt
+
+
+
+
+
+
